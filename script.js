@@ -92,16 +92,13 @@ function showQuestion(questionIndex) {
     </div>
   `;
 
-  // Restore previously selected answer if exists
   if (selectedAnswers[questionIndex] !== undefined) {
-    // If question was already answered, show the feedback immediately
     setTimeout(() => {
       showAnswerFeedback(selectedAnswers[questionIndex]);
       document.getElementById('confirmBtn').classList.add('hidden');
     }, 100);
     document.getElementById('nextButton').disabled = false;
   } else {
-    // Reset confirm button for new questions
     const confirmBtn = document.getElementById('confirmBtn');
     if (confirmBtn) {
       confirmBtn.classList.remove('hidden');
@@ -114,24 +111,19 @@ function showQuestion(questionIndex) {
 }
 
 function selectOption(optionIndex) {
-  // Prevent selecting if question is already answered
   if (selectedAnswers[currentQuestion] !== undefined) {
     return;
   }
 
-  // Remove previous selection
   document.querySelectorAll('.option').forEach(option => {
     option.classList.remove('selected');
   });
 
-  // Add selection to clicked option
   const selectedOption = document.querySelector(`[data-option="${optionIndex}"]`);
   selectedOption.classList.add('selected');
 
-  // Store temporary selection (not confirmed yet)
   window.tempSelectedAnswer = optionIndex;
 
-  // Enable confirm button
   document.getElementById('confirmBtn').disabled = false;
 }
 
@@ -140,17 +132,13 @@ function confirmAnswer() {
     return;
   }
 
-  // Store the confirmed answer
   selectedAnswers[currentQuestion] = window.tempSelectedAnswer;
 
-  // Show immediate feedback
   showAnswerFeedback(window.tempSelectedAnswer);
 
-  // Hide confirm button and enable next button
   document.getElementById('confirmBtn').classList.add('hidden');
   document.getElementById('nextButton').disabled = false;
 
-  // Clear temporary selection
   window.tempSelectedAnswer = undefined;
 }
 
@@ -159,22 +147,17 @@ function showAnswerFeedback(selectedOptionIndex) {
   const correctAnswerIndex = questions[currentQuestion].correct;
 
   options.forEach((option, index) => {
-    // Disable all options
     option.classList.add('disabled');
 
     if (index === correctAnswerIndex) {
-      // Mark correct answer as green
       option.classList.add('correct');
     } else if (index === selectedOptionIndex) {
-      // Mark selected wrong answer as red
       option.classList.add('incorrect');
     }
 
-    // Remove hover effects
     option.style.pointerEvents = 'none';
   });
 
-  // Update score if correct
   if (selectedOptionIndex === correctAnswerIndex) {
     score++;
   }
@@ -228,17 +211,14 @@ function updateProgress() {
 }
 
 function finishQuiz() {
-  // Hide quiz content and show results
   document.getElementById('questionContainer').style.display = 'none';
   document.querySelector('.quiz-navigation').style.display = 'none';
   document.getElementById('resultsContainer').classList.add('active');
 
-  // Update results with final score
   const percentage = Math.round((score / questions.length) * 100);
   document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
   document.getElementById('scorePercentage').textContent = `${percentage}%`;
 
-  // Set results message based on score
   let message = '';
   if (percentage >= 80) {
     message = 'Excelente! Você tem um ótimo conhecimento sobre metodologias ágeis! 🎉';
@@ -259,19 +239,15 @@ function restartQuiz() {
   score = 0;
   window.tempSelectedAnswer = undefined;
 
-  // Reset UI
   document.getElementById('questionContainer').style.display = 'block';
   document.querySelector('.quiz-navigation').style.display = 'flex';
   document.getElementById('resultsContainer').classList.remove('active');
 
-  // Restart quiz
   initializeQuiz();
 }
 
-// Initialize quiz when page loads
 window.addEventListener('load', initializeQuiz);
 
-// Add keyboard navigation
 document.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowLeft' && !document.getElementById('prevButton').disabled) {
     previousQuestion();
