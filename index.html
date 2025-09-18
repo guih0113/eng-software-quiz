@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Quiz - Metodologias Ágeis</title>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h1 class="quiz-title">Quiz Ágil</h1>
+      <p class="quiz-subtitle">Teste seus conhecimentos sobre metodologias ágeis</p>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="quiz-content">
+      <div id="questionContainer">
+        <!-- Questions will be dynamically inserted here -->
+      </div>
+
+      <div class="quiz-navigation">
+        <button class="nav-button" id="prevButton" onclick="previousQuestion()" disabled>
+          ← Anterior
+        </button>
+
+        <div class="question-counter">
+          <span id="currentQuestionNum">1</span> de <span id="totalQuestions">5</span>
+        </div>
+
+        <button class="nav-button" id="nextButton" onclick="nextQuestion()" disabled>
+          Próxima →
+        </button>
+      </div>
+
+      <div class="results-container" id="resultsContainer">
+        <h2 class="results-title">Parabéns!</h2>
+        <div class="score-circle">
+          <span id="finalScore">0/5</span>
+        </div>
+        <div class="results-score" id="scorePercentage">0%</div>
+        <div class="results-message" id="resultsMessage">
+          Você completou o quiz sobre metodologias ágeis!
+        </div>
+        <button class="restart-button" onclick="restartQuiz()">
+          🔄 Refazer Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
